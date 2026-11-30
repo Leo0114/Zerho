@@ -23,6 +23,12 @@ export default defineConfig({
     "/balcones-del-campestre": "/preventas/balcones-del-campestre",
     "/renacimiento-rafale": "/preventas/renacimiento-rafale",
     "/renacimiento-rafael": "/preventas/renacimiento-rafale",
+    "/los-vientos-1": "/preventas/losVientos1",
+    "/preventas/los-vientos-1": "/preventas/losVientos1",
+    "/vientos1": "/preventas/losVientos1",
+    "/preventas/vientos1": "/preventas/losVientos1",
+    "/misiones-santa-barbara": "/preventas/misionesSantaBarbara",
+    "/preventas/misiones-santa-barbara": "/preventas/misionesSantaBarbara",
   },
 
   output: "server",
