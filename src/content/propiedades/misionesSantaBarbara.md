@@ -2,7 +2,7 @@
 title: Misión de Santa Bárbara — Lote 3
 location: Hacienda Las Misiones, Santiago, Nuevo León
 status: Preventa exclusiva
-price: 20000000
+price: 38000000
 currency: MXN
 featured: false
 order: 3
@@ -157,11 +157,11 @@ fractionment:
 
 financing:
   priceNote: Precio fijo desde el contrato, sujeto a no realizar modificaciones al proyecto. (Proyecto de interiorismo y paneles solares se cotizan por separado).
-  downPayment: 10000000
+  downPayment: 19000000
   downPaymentNote: Al firmar el contrato de construcción y cubrir el anticipo (50%), se escritura el terreno a nombre del comprador.
   balanceTerms: Saldo pagadero de forma mensual el día 1° de cada mes sobre avance de obra.
   deliveryMonths: 18
-  conditions: El tiempo de entrega (18 meses) y el costo ($20,000,000 MXN) son fijos, condicionados a no realizar modificaciones al mismo; cualquier cambio fijará tiempo y costo adicional.
+  conditions: El tiempo de entrega (18 meses) y el costo ($38,000,000 MXN) son fijos, condicionados a no realizar modificaciones al mismo; cualquier cambio fijará tiempo y costo adicional.
 ---
 
 ## La comodidad absoluta de vivir en una sola planta

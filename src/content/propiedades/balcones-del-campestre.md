@@ -2,7 +2,7 @@
 title: Balcones del Campestre
 location: San Pedro Garza García, Nuevo León
 status: Preventa exclusiva
-price: 38000000
+price: 36000000
 currency: MXN
 featured: false
 order: 2
