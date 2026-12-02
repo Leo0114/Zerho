@@ -51,9 +51,37 @@ const {
     ~16:10 visibles), con techo en 70svh para teléfonos apaisados; en
     escritorio se vuelve fondo absoluto de toda la sección.
   -->
+  <!--
+    Fondo ambiental (sólo móvil): la misma portada, diminuta y desenfocada,
+    tiñe el bloque de texto con los colores de la casa en lugar de un negro
+    plano. Basta una miniatura de 96 px —el desenfoque borra todo detalle—,
+    así que cuesta unos pocos KB y no compite con la foto principal.
+    El velo encima garantiza el contraste del texto blanco sea cual sea la
+    portada: más ligero arriba, donde la foto se disuelve, y más denso abajo,
+    donde viven los párrafos y las cifras.
+  -->
+  <div
+    class="pointer-events-none absolute inset-0 -z-20 overflow-hidden lg:hidden"
+    aria-hidden="true"
+  >
+    <Image
+      src={cover}
+      alt=""
+      width={96}
+      quality={60}
+      loading="eager"
+      decoding="async"
+      class="h-full w-full scale-[1.35] object-cover blur-[40px] saturate-[1.4]"
+    />
+    <div
+      class="absolute inset-0 bg-[linear-gradient(to_bottom,rgb(0_0_0/0.38)_0%,rgb(0_0_0/0.52)_45%,rgb(0_0_0/0.68)_100%)]"
+    >
+    </div>
+  </div>
+
   <div
     data-hero-frame
-    class="relative h-[min(calc(var(--chrome-h)+62vw),70svh)] w-full shrink-0 overflow-hidden lg:absolute lg:inset-0 lg:-z-20 lg:h-auto"
+    class="relative h-[min(calc(var(--chrome-h)+62vw),70svh)] w-full shrink-0 overflow-hidden [mask-image:linear-gradient(to_bottom,#000_62%,transparent)] lg:absolute lg:inset-0 lg:-z-20 lg:h-auto lg:[mask-image:none]"
   >
     <!-- La imagen se sobredimensiona para que el paralaje nunca descubra el borde -->
     <div
@@ -72,10 +100,10 @@ const {
       />
     </div>
 
-    <!-- Velo móvil: oscurece sólo bajo la cabecera y funde el pie con el
-         negro del texto, sin costura entre foto y contenido. -->
+    <!-- Velo móvil: oscurece bajo la cabecera y, al pie, iguala el tono del
+         fondo ambiental para que la máscara disuelva la foto sin costura. -->
     <div
-      class="absolute inset-0 bg-[linear-gradient(to_bottom,rgb(0_0_0/0.55)_0%,transparent_calc(var(--chrome-h)+2rem),transparent_55%,var(--color-base-black)_100%)] lg:hidden"
+      class="absolute inset-0 bg-[linear-gradient(to_bottom,rgb(0_0_0/0.55)_0%,transparent_calc(var(--chrome-h)+2rem),transparent_50%,rgb(0_0_0/0.4)_100%)] lg:hidden"
       aria-hidden="true"
     >
     </div>
