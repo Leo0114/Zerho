@@ -1,5 +1,5 @@
 ---
-title: Misión de Santa Bárbara — Lote 3
+title: Misión de Santa Bárbara
 location: Hacienda Las Misiones, Santiago, Nuevo León
 status: Preventa exclusiva
 price: 38000000

@@ -84,14 +84,10 @@ const MODALS = {
   highlights={data.highlights}
 />
 
-{
-  /* --- Residencia: lo esencial para decidir una visita ----------------------- */
-}
+{/* --- Residencia: lo esencial para decidir una visita ----------------------- */}
 <section class="section-y">
   <div class="container-x grid gap-12 lg:grid-cols-[17rem_1fr] lg:gap-20">
-    <div
-      class="reveal lg:sticky lg:top-[calc(var(--chrome-h)+3rem)] lg:self-start"
-    >
+    <div class="reveal lg:sticky lg:top-[calc(var(--chrome-h)+3rem)] lg:self-start">
       <p class="type-eyebrow flex items-center gap-3 text-accent-deep">
         <span class="h-px w-8 bg-accent/45" aria-hidden="true"></span>
         La residencia
@@ -116,9 +112,7 @@ const MODALS = {
   />
 </section>
 
-{
-  /* --- Compromiso ------------------------------------------------------------ */
-}
+{/* --- Compromiso ------------------------------------------------------------ */}
 <section
   id="compromiso"
   class="section-anchor section-y bg-primary text-on-primary"
@@ -163,28 +157,24 @@ const MODALS = {
   >
     <p class="type-body text-muted">{PROMISE.body}</p>
     <ol class="mt-8 grid gap-x-10 gap-y-7 md:grid-cols-2">
-      {
-        COMMITMENTS.map((item, i) => (
-          <li>
-            <span class="type-label tabular-nums text-accent-deep">
-              {String(i + 1).padStart(2, "0")}
-            </span>
-            <h3 class="mt-2 text-[1.05rem] font-semibold leading-snug tracking-[-0.01em] text-ink">
-              {item.title}
-            </h3>
-            <p class="mt-1.5 text-[0.93rem] leading-relaxed text-muted">
-              {item.body}
-            </p>
-          </li>
-        ))
-      }
+      {COMMITMENTS.map((item, i) => (
+        <li>
+          <span class="type-label tabular-nums text-accent-deep">
+            {String(i + 1).padStart(2, "0")}
+          </span>
+          <h3 class="mt-2 text-[1.05rem] font-semibold leading-snug tracking-[-0.01em] text-ink">
+            {item.title}
+          </h3>
+          <p class="mt-1.5 text-[0.93rem] leading-relaxed text-muted">
+            {item.body}
+          </p>
+        </li>
+      ))}
     </ol>
   </Modal>
 </section>
 
-{
-  /* --- Galería --------------------------------------------------------------- */
-}
+{/* --- Galería --------------------------------------------------------------- */}
 <section id="galeria" class="section-anchor section-y">
   <div class="container-x">
     <SectionHeader
@@ -193,24 +183,16 @@ const MODALS = {
       description="Toca cualquier imagen para recorrerla a pantalla completa."
     />
 
-    <Gallery
-      dir={data.galleryDir}
-      subject={data.title}
-      class="mt-12"
-    />
+    <Gallery dir={data.galleryDir} subject={data.title} class="mt-12" />
 
     {/* Interiorismo: una invitación discreta, no un anuncio */}
-    <div
-      class="reveal mt-10 flex flex-col items-start gap-4 border-t border-line pt-7 sm:flex-row sm:items-center sm:justify-between"
-    >
+    <div class="reveal mt-10 flex flex-col items-start gap-4 border-t border-line pt-7 sm:flex-row sm:items-center sm:justify-between">
       <p class="max-w-xl text-[0.95rem] leading-relaxed text-muted">
         <span class="font-semibold text-ink">¿Te gusta cómo se ve? </span>
-        El diseño de interiores es una propuesta opcional. Si te apasiona este resultado,
-        podemos integrarlo tal cual a tu proyecto.
+        El diseño de interiores es una propuesta opcional. Si te apasiona este
+        resultado, podemos integrarlo tal cual a tu proyecto.
       </p>
-      <ModalTrigger target={MODALS.interiors}>
-        {INTERIORS.eyebrow}
-      </ModalTrigger>
+      <ModalTrigger target={MODALS.interiors}>{INTERIORS.eyebrow}</ModalTrigger>
     </div>
   </div>
 
@@ -220,11 +202,9 @@ const MODALS = {
     title={INTERIORS.title}
   >
     <p class="type-subheading text-ink">{INTERIORS.lead}</p>
-    {
-      INTERIORS.body.map((paragraph) => (
-        <p class="type-body mt-4 text-muted">{paragraph}</p>
-      ))
-    }
+    {INTERIORS.body.map((paragraph) => (
+      <p class="type-body mt-4 text-muted">{paragraph}</p>
+    ))}
     <Fragment slot="footer">
       <Button
         href={whatsappHref(data.title, "interiores")}
@@ -239,31 +219,22 @@ const MODALS = {
   </Modal>
 </section>
 
-{
-  /* --- Planos ---------------------------------------------------------------- */
-}
-{
-  data.plans.length > 0 && (
-    <section
-      id="planos"
-      class="section-anchor section-y hairline-t bg-panel/60"
-    >
-      <div class="container-x">
-        <SectionHeader
-          eyebrow="Planos"
-          title="Distribución por nivel"
-          description="Amplía una lámina para recorrer todas las plantas."
-        />
+{/* --- Planos ---------------------------------------------------------------- */}
+{data.plans.length > 0 && (
+  <section id="planos" class="section-anchor section-y hairline-t bg-panel/60">
+    <div class="container-x">
+      <SectionHeader
+        eyebrow="Planos"
+        title="Distribución por nivel"
+        description="Amplía una lámina para recorrer todas las plantas."
+      />
 
-        <PlansViewer plans={data.plans} subject={data.title} class="mt-10" />
-      </div>
-    </section>
-  )
-}
+      <PlansViewer plans={data.plans} subject={data.title} class="mt-10" />
+    </div>
+  </section>
+)}
 
-{
-  /* --- Características: el detalle para comparar ----------------------------- */
-}
+{/* --- Características: el detalle para comparar ----------------------------- */}
 <!-- <section
   id="caracteristicas"
   class:list={[
@@ -291,9 +262,7 @@ const MODALS = {
   </div>
 </section> -->
 
-{
-  /* --- Legado ---------------------------------------------------------------- */
-}
+{/* --- Legado ---------------------------------------------------------------- */}
 <!-- <section
   id="legado"
   class="section-anchor section-y relative overflow-hidden bg-primary-deep text-on-primary"
@@ -317,46 +286,38 @@ const MODALS = {
   </div>
 </section> -->
 
-{
-  /* --- Visita ---------------------------------------------------------------- */
-}
+{/* --- Visita ---------------------------------------------------------------- */}
 <CtaSection
   propertyTitle={data.title}
-  title={"Conoce la residencia a detalle y asegura tu precio de venta, 100% sin compromiso."}
+  title={
+    "Conoce la residencia a detalle y asegura tu precio de venta, 100% sin compromiso."
+  }
   description="En una sola conversación, revisamos juntos el proyecto ejecutivo, la calidad constructiva y el esquema a precio alzado para congelar tus condiciones financieras."
 />
 
-{
-  /* --- Otras oportunidades --------------------------------------------------- */
-}
-{
-  others.length > 0 && (
-    <section
-      id="otras"
-      class="section-anchor section-y hairline-t bg-panel/60 text-center"
-    >
-      <div class="container-x flex flex-col items-center">
-        <h2 class="type-eyebrow text-muted">¿No es lo que buscabas?</h2>
-        <p class="type-body mt-4 max-w-lg mx-auto text-ink">
-          Explora otras residencias en San Pedro con el mismo estándar
-          constructivo y el mismo compromiso.
-        </p>
-        <ModalTrigger
-          target={MODALS.others}
-          class="mt-8 mx-auto"
-          variant="quiet"
-        >
-          Revisar otras oportunidades
-        </ModalTrigger>
-      </div>
+{/* --- Otras oportunidades --------------------------------------------------- */}
+{others.length > 0 && (
+  <section
+    id="otras"
+    class="section-anchor section-y hairline-t bg-panel/60 text-center"
+  >
+    <div class="container-x flex flex-col items-center">
+      <h2 class="type-eyebrow text-muted">¿No es lo que buscabas?</h2>
+      <p class="type-body mt-4 max-w-lg mx-auto text-ink">
+        Explora otras residencias en San Pedro con el mismo estándar
+        constructivo y el mismo compromiso.
+      </p>
+      <ModalTrigger target={MODALS.others} class="mt-8 mx-auto" variant="quiet">
+        Revisar otras oportunidades
+      </ModalTrigger>
+    </div>
 
-      <Modal id={MODALS.others} title="Otras residencias en San Pedro">
-        <div class="grid gap-6 sm:grid-cols-2 p-2">
-          {others.map((other) => (
-            <PropertyCard property={other} compact={true} />
-          ))}
-        </div>
-      </Modal>
-    </section>
-  )
-}
+    <Modal id={MODALS.others} title="Otras residencias en San Pedro">
+      <div class="grid gap-6 sm:grid-cols-2 p-2">
+        {others.map((other) => (
+          <PropertyCard property={other} compact={true} />
+        ))}
+      </div>
+    </Modal>
+  </section>
+)}
