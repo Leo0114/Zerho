@@ -6,7 +6,7 @@ price: 78500000
 currency: MXN
 featured: false
 order: 2
-available: true
+available: false
 
 excerpt: Residencia de dos niveles sobre 1,308 m² de terreno en Los Encinos de San Agustín 2 — alberca de 87 m², cochera techada para 6 autos y patio posterior plano de 455 m² en la Sierra de Arteaga.
 

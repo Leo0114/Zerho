@@ -4,9 +4,9 @@ location: San Pedro Garza García, Nuevo León
 status: Preventa exclusiva
 price: 67000000
 currency: MXN
-featured: true
+featured: false
 order: 1
-available: true
+available: false
 
 excerpt: Dos niveles sobre 1,067 m² de terreno en un fraccionamiento privado de San Pedro Garza García, con alberca, jacuzzi, carril de nado y un jardín plano de 387 m².
 

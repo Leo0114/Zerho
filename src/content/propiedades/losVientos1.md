@@ -4,8 +4,8 @@ location: Santa Catarina, Nuevo León
 status: Preventa exclusiva
 price: 54000000
 currency: MXN
-featured: false
-order: 2
+featured: true
+order: 1
 available: true
 
 excerpt: Residencia de tres niveles sobre 1,250 m² de terreno en exclusivo fraccionamiento de Santa Catarina, con alberca, jacuzzi, gimnasio y jardín plano de 430 m².
