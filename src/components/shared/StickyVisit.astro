@@ -3,12 +3,15 @@ import Icon from "@/components/ui/Icon.astro";
 import { whatsappHref } from "@/data/site";
 
 /**
- * Acción fija en móvil: agendar la visita.
+ * "Agendar visita" que acompaña al scroll, igual que "Iniciar mi proyecto" en
+ * la portada.
  *
- * Sustituye a la barra de secciones, que en pantallas estrechas obligaba a
- * deslizar un índice diminuto. Aquí hay una sola decisión al alcance del
- * pulgar. Sólo aparece cuando hace falta: no sobre el hero (que ya tiene su
- * propio botón) ni cuando el bloque de visita está en pantalla.
+ * No es un botón nuevo que aparece de la nada: es el mismo botón del hero que
+ * se despega y viaja a la esquina (y vuelve a su sitio al regresar arriba).
+ * Origen y destino comparten trayecto, así que la relación espacial se lee
+ * sola. Se retira al llegar a la sección de contacto, donde ya sobra.
+ *
+ * En escritorio forma grupo con "volver arriba" (ScrollTop) en la esquina.
  */
 interface Props {
   propertyTitle?: string;
@@ -19,85 +22,215 @@ const { propertyTitle } = Astro.props;
 
 <div
   data-sticky-visit
-  class="sticky-visit pointer-events-none fixed inset-x-0 bottom-0 z-40 flex justify-center px-4 pb-[max(0.9rem,env(safe-area-inset-bottom))] lg:hidden"
+  class="sticky-visit pointer-events-none fixed bottom-[max(1.25rem,env(safe-area-inset-bottom))] right-4 z-40 sm:right-6 lg:bottom-8 lg:right-[calc(2rem+3rem+0.75rem)]"
 >
   <a
     href={whatsappHref(propertyTitle)}
     target="_blank"
     rel="noopener noreferrer"
     tabindex="-1"
-    class="material-chrome press-soft pointer-events-auto inline-flex items-center gap-2.5 rounded-full border border-line/70 py-3 pl-4 pr-5 text-[0.72rem] font-semibold uppercase leading-none tracking-[0.14em] text-ink shadow-e2"
+    aria-hidden="true"
+    data-sticky-visit-link
+    class="material-chrome pointer-events-auto inline-flex h-12 items-center gap-2.5 rounded-full border border-line/70 pl-4 pr-5 text-[0.72rem] font-semibold uppercase leading-none tracking-[0.14em] text-ink shadow-e2 transition-[background-color,scale] duration-200 ease-[var(--ease-out-expo)] hover:bg-canvas active:scale-[0.96] active:duration-100"
   >
-    <Icon name="whatsapp" class="h-4 w-4 text-primary" />
+    <Icon name="whatsapp" class="h-4 w-4 shrink-0 text-primary" />
     Agendar visita
   </a>
 </div>
 
 <style>
+  /* El estado de reposo lo dicta el atributo; el movimiento, la Web
+     Animations API (interrumpible y con origen en el valor en pantalla). */
   .sticky-visit {
-    opacity: 0;
-    transform: translate3d(0, 10px, 0);
     visibility: hidden;
-    transition:
-      opacity 360ms var(--ease-out-quint),
-      transform 360ms var(--ease-out-quint),
-      visibility 0s linear 360ms;
   }
 
   .sticky-visit[data-visible] {
-    opacity: 1;
-    transform: none;
     visibility: visible;
-    transition:
-      opacity 360ms var(--ease-out-quint),
-      transform 360ms var(--ease-out-quint),
-      visibility 0s;
+  }
+
+  /* El botón del hero cede su lugar mientras su "doble" flota. */
+  :global([data-visit-source]) {
+    transition: opacity 220ms var(--ease-out-expo);
+  }
+
+  :global([data-visit-source][data-lifted]) {
+    opacity: 0;
+    pointer-events: none;
   }
 </style>
 
 <script>
+  /** Sin rebote: la morfosis no la provoca un gesto con inercia. */
+  const EASE = "cubic-bezier(0.16, 1, 0.3, 1)";
+  const MORPH_MS = 560;
+  const FADE_MS = 320;
+  /** Fuera de escena: la misma dirección para entrar y salir. */
+  const OFFSTAGE = "translate3d(0, 14px, 0) scale(0.96)";
+
   let cleanup: (() => void) | null = null;
 
   function initStickyVisit() {
     cleanup?.();
 
     const bar = document.querySelector<HTMLElement>("[data-sticky-visit]");
-    const link = bar?.querySelector("a");
-    const hero = document.querySelector("[data-chrome-sentinel]");
+    const link = bar?.querySelector<HTMLElement>("[data-sticky-visit-link]");
+    const source = document.querySelector<HTMLElement>("[data-visit-source]");
+    const sentinel = document.querySelector("[data-chrome-sentinel]");
     const contact = document.getElementById("contacto");
     if (!bar || !link) return;
 
-    // Se sigue cada condición por separado; la barra se ve cuando ya se dejó
-    // atrás el hero y todavía no se llegó a la visita.
-    let pastHero = !hero;
-    let atContact = false; // la visita está en pantalla o ya quedó atrás
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    );
+
+    // Cada condición se sigue por separado: flota cuando ya se dejó atrás el
+    // hero y todavía no se llega (ni se pasó) la sección de contacto.
+    let pastHero = !sentinel;
+    let atContact = false;
+    let shown = false;
+    let current: Animation | null = null;
+
+    /** Rect del botón del hero, sólo si está a la vista (si no, no hay viaje). */
+    const sourceRect = () => {
+      if (!source) return null;
+      const r = source.getBoundingClientRect();
+      const inView = r.bottom > 0 && r.top < window.innerHeight && r.width > 0;
+      return inView ? r : null;
+    };
+
+    /** Transform que lleva la píldora (en reposo) encima del botón del hero. */
+    const toSource = (from: DOMRect, to: DOMRect) => {
+      const dx = from.left + from.width / 2 - (to.left + to.width / 2);
+      const dy = from.top + from.height / 2 - (to.top + to.height / 2);
+      // Escala uniforme por altura: ambos son píldoras de alto similar, así
+      // el texto no se deforma como lo haría con escalas X/Y distintas.
+      const s = from.height / to.height;
+      return `translate3d(${dx}px, ${dy}px, 0) scale(${s})`;
+    };
+
+    /**
+     * Arranca siempre desde lo que se ve en pantalla: si había una animación
+     * a medias se lee su transform/opacity vivos antes de cancelarla, y la
+     * nueva parte de ahí. Nada de saltos al invertir el scroll.
+     */
+    const animate = (to: Keyframe, duration: number, from?: Keyframe) => {
+      const live = getComputedStyle(link);
+      const start: Keyframe = from ?? {
+        transform: live.transform === "none" ? "none" : live.transform,
+        opacity: live.opacity,
+      };
+      current?.cancel();
+      const anim = link.animate([start, to], {
+        duration: reducedMotion.matches ? 1 : duration,
+        easing: EASE,
+        fill: "forwards",
+      });
+      current = anim;
+      return anim;
+    };
+
+    const show = () => {
+      shown = true;
+      bar.setAttribute("data-visible", "");
+      link.tabIndex = 0;
+      link.removeAttribute("aria-hidden");
+
+      const from = reducedMotion.matches ? null : sourceRect();
+      const wasIdle = !current || current.playState === "finished";
+
+      if (from && wasIdle) {
+        // Se mide en reposo (sin la animación de relleno) para el destino.
+        current?.cancel();
+        const rest = link.getBoundingClientRect();
+        animate({ transform: "none", opacity: 1 }, MORPH_MS, {
+          transform: toSource(from, rest),
+          opacity: 1,
+        });
+      } else {
+        animate(
+          { transform: "none", opacity: 1 },
+          FADE_MS,
+          wasIdle ? { transform: OFFSTAGE, opacity: 0 } : undefined,
+        );
+      }
+      source?.setAttribute("data-lifted", "");
+    };
+
+    const hide = () => {
+      shown = false;
+      link.tabIndex = -1;
+      link.setAttribute("aria-hidden", "true");
+
+      // De vuelta al hero: regresa por el mismo camino por el que salió.
+      const target = !pastHero && !reducedMotion.matches ? sourceRect() : null;
+      let anim: Animation;
+
+      if (target) {
+        const prev = current;
+        current = null; // medir sin el relleno de la animación previa
+        const live = getComputedStyle(link);
+        const start = { transform: live.transform, opacity: live.opacity };
+        prev?.cancel();
+        const rest = link.getBoundingClientRect();
+        anim = animate(
+          { transform: toSource(target, rest), opacity: 1 },
+          MORPH_MS,
+          start,
+        );
+      } else {
+        source?.removeAttribute("data-lifted");
+        anim = animate({ transform: OFFSTAGE, opacity: 0 }, FADE_MS);
+      }
+
+      anim.finished
+        .then(() => {
+          if (shown || current !== anim) return;
+          bar.removeAttribute("data-visible");
+          if (!pastHero) source?.removeAttribute("data-lifted");
+          // Sin relleno: la píldora oculta no conserva transform residual.
+          anim.cancel();
+          current = null;
+        })
+        .catch(() => {
+          /* interrumpida por otra transición: la nueva toma el control */
+        });
+    };
 
     const render = () => {
       const visible = pastHero && !atContact;
-      bar.toggleAttribute("data-visible", visible);
-      link.tabIndex = visible ? 0 : -1;
+      if (visible === shown) {
+        // Ya no flota pero el hero sigue arriba: devuélvele su botón.
+        if (!visible && !pastHero && !current) {
+          source?.removeAttribute("data-lifted");
+        }
+        return;
+      }
+      if (visible) show();
+      else hide();
     };
 
     const observer = new IntersectionObserver((entries) => {
       for (const entry of entries) {
-        if (entry.target === hero) {
-          pastHero =
-            !entry.isIntersecting && entry.boundingClientRect.top < 0;
+        if (entry.target === sentinel) {
+          pastHero = !entry.isIntersecting && entry.boundingClientRect.top < 0;
         } else {
           // También cuenta haberla pasado: en el pie ya no hace falta.
-          atContact =
-            entry.isIntersecting || entry.boundingClientRect.top < 0;
+          atContact = entry.isIntersecting || entry.boundingClientRect.top < 0;
         }
       }
       render();
     });
 
-    if (hero) observer.observe(hero);
+    if (sentinel) observer.observe(sentinel);
     if (contact) observer.observe(contact);
-    render();
 
     cleanup = () => {
       observer.disconnect();
+      current?.cancel();
+      current = null;
+      bar.removeAttribute("data-visible");
+      source?.removeAttribute("data-lifted");
       cleanup = null;
     };
   }

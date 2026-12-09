@@ -1,23 +1,23 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { EffectFade, Autoplay } from "swiper/modules";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { LuArrowRight } from "react-icons/lu";
 
 import "swiper/css";
 import "swiper/css/effect-fade";
 
-// En React/Vite (Astro), podemos importar imágenes directamente si están en src
-import img1 from "@/assets/homeAssets/images/encinos8.jpeg";
-import img2 from "@/assets/homeAssets/images/encinos11.png";
-import img3 from "@/assets/homeAssets/images/FPENC8_01.jpg";
-import img4 from "@/assets/homeAssets/images/Picture1.png";
-import img5 from "@/assets/homeAssets/images/TENERIFE FF_HD.png";
-import img6 from "@/assets/homeAssets/images/balcones.png";
-
 import logoImg from "@/assets/firstLogo.png";
 
-const slides = [img1, img2, img3, img4, img5, img6];
+/**
+ * Diapositiva ya optimizada en build (ver `index.astro`): el componente sólo
+ * recibe URLs y `srcset`, nunca los PNG originales de varios MB.
+ */
+export interface HeroSlide {
+  src: string;
+  srcSet: string;
+  alt: string;
+}
 
 interface HeroProps {
   hero: {
@@ -26,10 +26,12 @@ interface HeroProps {
     ctaPrimary: string;
     specialties: string[];
   };
+  slides: HeroSlide[];
   contactPath: string;
 }
 
-export default function HeroSlider({ hero, contactPath }: HeroProps) {
+export default function HeroSlider({ hero, slides, contactPath }: HeroProps) {
+  const reduceMotion = useReducedMotion();
   const [activeIndex, setActiveIndex] = useState(0);
   const [isFloating, setIsFloating] = useState(false);
   const [isNearBottom, setIsNearBottom] = useState(false);
@@ -84,22 +86,33 @@ export default function HeroSlider({ hero, contactPath }: HeroProps) {
           <Swiper
             modules={[EffectFade, Autoplay]}
             effect="fade"
-            speed={1500}
+            fadeEffect={{ crossFade: true }}
+            speed={reduceMotion ? 600 : 1500}
             autoplay={{ delay: 6000, disableOnInteraction: false }}
-            loop={true}
+            loop={slides.length > 1}
+            allowTouchMove={false}
             onSlideChange={(swiper) => setActiveIndex(swiper.realIndex)}
             className="w-full h-full"
           >
-            {slides.map((img, idx) => (
-              <SwiperSlide key={idx}>
-                <div className="w-full h-full relative">
+            {slides.map((slide, idx) => (
+              <SwiperSlide key={slide.src} aria-hidden={activeIndex !== idx}>
+                <div className="w-full h-full relative overflow-hidden">
+                  {/* Ken Burns lento y sin rebote; se omite con movimiento reducido */}
                   <motion.img
-                    initial={{ scale: 1.1 }}
-                    animate={{ scale: activeIndex === idx ? 1 : 1.1 }}
+                    initial={false}
+                    animate={{
+                      scale: reduceMotion || activeIndex === idx ? 1 : 1.08,
+                    }}
                     transition={{ duration: 10, ease: "easeOut" }}
-                    src={img.src}
-                    alt={`Slide ${idx + 1}`}
-                    className="w-full h-full object-cover"
+                    src={slide.src}
+                    srcSet={slide.srcSet}
+                    sizes="100vw"
+                    alt={idx === 0 ? slide.alt : ""}
+                    loading={idx === 0 ? "eager" : "lazy"}
+                    fetchPriority={idx === 0 ? "high" : "low"}
+                    decoding="async"
+                    draggable={false}
+                    className="w-full h-full object-cover will-change-transform"
                   />
                 </div>
               </SwiperSlide>

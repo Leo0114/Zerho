@@ -10,15 +10,23 @@ import Team from "@/components/home/Team.astro";
 import ContactCta from "@/components/home/ContactCta.astro";
 import { homeData } from "@/data/home";
 import { CONTACT_PATH } from "@/lib/navigation";
+import { getHeroSlides } from "@/lib/heroSlides";
 
 export const prerender = true;
 
 const { hero, commercialPhrases, services, warrantyAndValue, contact } =
   homeData;
+
+const slides = await getHeroSlides();
 ---
 
 <Layout>
-  <HeroSlider client:load hero={hero} contactPath={CONTACT_PATH} />
+  <HeroSlider
+    client:load
+    hero={hero}
+    slides={slides}
+    contactPath={CONTACT_PATH}
+  />
   <Philosophy statement={hero.valueProposition} />
   <Promises phrases={commercialPhrases} />
   <Services services={services} />
