@@ -10,7 +10,7 @@ available: true
 
 excerpt: Tres plantas en Balcones del Campestre, San Pedro Garza García, con terraza equipada con asador, sala de juegos, jardín interior y climatización zonificada.
 
-cover: ../../assets/images/balconesCampestre/one.png
+cover: ../../assets/images/balconesCampestre/one.jpg
 coverAlt: Fachada de la residencia Balcones del Campestre
 
 galleryDir: images/balconesCampestre
@@ -19,7 +19,7 @@ highlights:
   - label: Terreno
     value: 346.12 m²
   - label: Construcción
-    value: 576.78 m²
+    value: 538.48 m²
   - label: Recámaras
     value: "3"
   - label: Niveles
@@ -66,7 +66,7 @@ specs:
     value: 346.12 m²
     icon: layers
   - label: Construcción
-    value: 576.78 m²
+    value: 538.48 m²
     note: Distribuida en 3 plantas
     icon: layers
   - label: Recámaras
@@ -190,7 +190,7 @@ plans:
 
 seo:
   title: Balcones del Campestre — Residencia en preventa en San Pedro Garza García
-  description: Residencia de 576 m² en tres plantas sobre 346 m² de terreno en Balcones del Campestre, San Pedro Garza García. Terraza con asador, sala de juegos y garantía de diez años.
+  description: Residencia de 538 m² en tres plantas sobre 346 m² de terreno en Balcones del Campestre, San Pedro Garza García. Terraza con asador, sala de juegos y garantía de diez años.
 
 fractionment:
   name: Balcones del Campestre — San Pedro Garza García
@@ -212,7 +212,7 @@ financing:
 
 ## Tres plantas. Sala de juegos. Terraza con asador. Todo a precio alzado.
 
-Balcones del Campestre resuelve en 576 m² construidos lo que la mayoría de
+Balcones del Campestre resuelve en 538 m² construidos lo que la mayoría de
 casas no puede: vida social en tres niveles, con un piso completo dedicado
 al entretenimiento —lejos de las recámaras— y terraza exterior de 50 m²
 con asador incluido.

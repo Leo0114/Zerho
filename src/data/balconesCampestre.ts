@@ -52,7 +52,7 @@ export const balconesCampestreData = {
       {
         category: "Dimensiones",
         description:
-          "346.12 m² de terreno y 576.78 m² de construcción distribuida en 3 plantas con la máxima comodidad.",
+          "346.12 m² de terreno y 538.48 m² de construcción distribuida en 3 plantas con la máxima comodidad.",
       },
       {
         category: "Área Privada",

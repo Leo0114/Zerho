@@ -2,7 +2,7 @@ import { getImage } from "astro:assets";
 import type { HeroSlide } from "@/components/home/HeroSlider";
 
 import vientos1 from "@/assets/images/vientos1/one.jpg";
-import balcones from "@/assets/images/balconesCampestre/one.png";
+import balcones from "@/assets/images/balconesCampestre/one.jpg";
 import encinos8 from "@/assets/homeAssets/images/encinos8.jpeg";
 import encinos11 from "@/assets/homeAssets/images/encinos11.png";
 import encinos8Interior from "@/assets/homeAssets/images/FPENC8_01.jpg";
