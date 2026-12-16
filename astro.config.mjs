@@ -32,6 +32,10 @@ export default defineConfig({
     "/preventas/losvientos1": "/preventas",
     "/misiones-santa-barbara": "/preventas/misionesSantaBarbara",
     "/preventas/misiones-santa-barbara": "/preventas/misionesSantaBarbara",
+    "/los-vientos-2": "/preventas/losVientos2",
+    "/preventas/los-vientos-2": "/preventas/losVientos2",
+    "/vientos2": "/preventas/losVientos2",
+    "/preventas/vientos2": "/preventas/losVientos2",
   },
 
   output: "server",

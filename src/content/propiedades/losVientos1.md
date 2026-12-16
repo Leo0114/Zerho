@@ -1,5 +1,5 @@
 ---
-title: Los Vientos #1 — Calle Levante Lote 22
+title: Los Vientos 1
 location: Santa Catarina, Nuevo León
 status: Preventa exclusiva
 price: 54000000
